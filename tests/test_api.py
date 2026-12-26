@@ -147,3 +147,18 @@ def test_unexpected_crash_is_reported_in_stream(settings):
 
     events = ask(TestClient(create_app(settings, answerer=Broken())), "ارسال")
     assert [e["type"] for e in events] == ["session", "error", "done"]
+
+
+@pytest.mark.parametrize(
+    ("question", "page"),
+    [
+        ("How much is shipping?", "shipping"),
+        ("What is your return policy?", "returns"),
+        ("Do you have waterproof boots?", "alborz-boot"),
+        ("Is the four-person tent in stock?", "dena-tent"),
+    ],
+)
+def test_english_demo_shop_finds_the_right_page(tmp_path, question, page):
+    index = Index(tmp_path / "en.db")
+    index.replace_all(load_directory(DEMO.parent / "demo_site_en", "http://testserver/demo"))
+    assert index.search(question)[0].url.endswith(f"/{page}.html")

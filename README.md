@@ -4,7 +4,26 @@ A customer chat for any website. It crawls the site's own pages and products, an
 
 [توضیح فارسی](#فارسی)
 
+![The widget on the English demo shop, running in demo mode](docs/demo-en.jpg)
+
+<details>
+<summary>The same widget in Persian, right to left</summary>
+
 ![The widget on the Persian demo shop, running in demo mode](docs/demo.jpg)
+
+</details>
+
+## Two chats in this repository
+
+| | site-chat-widget (this page) | [local-shop-chat](local-shop-chat) |
+|---|---|---|
+| Answers from | Any website, by crawling it | A product catalogue file |
+| Model | Claude, through the API | An open-source model on your own machine (Ollama) |
+| Languages | Persian and English | English |
+
+They share no code; each runs on its own.
+
+[![The local chat lists three phones with pictures and prices](local-shop-chat/docs/chat.jpg)](local-shop-chat)
 
 ## Try it without an API key
 
@@ -12,11 +31,11 @@ Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run sitechat index-dir demo_site --base-url http://127.0.0.1:8000/demo
-uv run sitechat serve --demo demo_site
+uv run sitechat index-dir demo_site_en --base-url http://127.0.0.1:8000/demo
+uv run sitechat serve --demo demo_site_en
 ```
 
-Open http://127.0.0.1:8000/demo/ and click the chat button. The demo shop is fictional.
+Open http://127.0.0.1:8000/demo/ and click the chat button. For the Persian shop, use `demo_site` in both commands. The demo shop is fictional.
 
 Without credentials the server runs in **demo mode**: retrieval, streaming and the widget are real, but the reply quotes the best matching passage instead of calling a model.
 
@@ -24,7 +43,7 @@ For real answers, authenticate and restart in `llm` mode:
 
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-SITECHAT_MODE=llm SITECHAT_SHOP_NAME="My shop" uv run sitechat serve --demo demo_site
+SITECHAT_MODE=llm SITECHAT_SHOP_NAME="My shop" uv run sitechat serve --demo demo_site_en
 ```
 
 ## Use it on your site
@@ -100,7 +119,7 @@ The tests need no API key. They run the real Anthropic SDK against a fake HTTP t
 
 ## فارسی
 
-ویجت چت برای فروشگاه‌های اینترنتی که فقط از محتوا و محصولات خود سایت پاسخ می‌دهد و لینک صفحه منبع را نشان می‌دهد. برای اجرای دمو به کلید API نیاز نیست؛ سه دستور بخش اول را اجرا کنید. برای وردپرس، پوشه `wordpress/site-chat` را در `wp-content/plugins` کپی کنید و آدرس سرور را در تنظیمات وارد کنید. کلید API فقط روی سرور چت می‌ماند.
+ویجت چت برای فروشگاه‌های اینترنتی که فقط از محتوا و محصولات خود سایت پاسخ می‌دهد و لینک صفحه منبع را نشان می‌دهد. برای اجرای دمو به کلید API نیاز نیست؛ سه دستور بخش اول را با پوشه `demo_site` اجرا کنید. ویجت مستقل دیگری هم در پوشه `local-shop-chat` هست که به انگلیسی و با مدل متن‌باز روی سیستم خودتان کار می‌کند. برای وردپرس، پوشه `wordpress/site-chat` را در `wp-content/plugins` کپی کنید و آدرس سرور را در تنظیمات وارد کنید. کلید API فقط روی سرور چت می‌ماند.
 
 </div>
 

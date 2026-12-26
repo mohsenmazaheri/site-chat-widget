@@ -1,0 +1,393 @@
+{
+  "name": "OnlineShop Demo",
+  "currency": "EUR",
+  "info": {
+    "delivery": "Standard delivery: tracked parcel, 2-5 working days, €4.90, free for orders over €50. Express delivery: 1-2 working days, €9.90. Pick up at the shop: no shipping cost.",
+    "returns": "Unused goods can be returned within 14 days of delivery in the original packaging. The refund is paid within 5 working days after we receive the goods.",
+    "warranty": "The warranty period is listed in the specifications of each product. It covers manufacturing defects, not normal wear.",
+    "payment": "Card or PayPal at checkout. This is a demo shop, so no real payment is taken.",
+    "contact": "Email support@example.com, Monday to Friday, 9:00 to 17:00."
+  },
+  "products": [
+    {
+      "id": "phone-x1",
+      "name": "Orvia X1 Smartphone, 128 GB",
+      "brand": "Orvia",
+      "category": "Mobile phones",
+      "price": 349.0,
+      "was": 399.0,
+      "stock": 24,
+      "description": "A bright 6.5-inch display, a 5000 mAh battery that lasts all day and a dual camera for everyday photos.",
+      "specs": {
+        "Colour": "Blue",
+        "Screen size": "6.5 in",
+        "Storage": "128 GB",
+        "RAM": "8 GB",
+        "Battery capacity": "5000 mAh",
+        "5G support": "Yes",
+        "Weight": "189 g",
+        "Warranty": "18 months"
+      }
+    },
+    {
+      "id": "phone-x1-pro",
+      "name": "Orvia X1 Pro Smartphone, 256 GB",
+      "brand": "Orvia",
+      "category": "Mobile phones",
+      "price": 529.0,
+      "was": null,
+      "stock": 12,
+      "description": "The Pro edition with a 6.7-inch display, 12 GB of RAM and a triple camera with optical zoom.",
+      "specs": {
+        "Colour": "Black",
+        "Screen size": "6.7 in",
+        "Storage": "256 GB",
+        "RAM": "12 GB",
+        "Battery capacity": "5200 mAh",
+        "5G support": "Yes",
+        "Weight": "205 g",
+        "Warranty": "18 months"
+      }
+    },
+    {
+      "id": "phone-a5",
+      "name": "Orvia A5 Smartphone, 64 GB",
+      "brand": "Orvia",
+      "category": "Mobile phones",
+      "price": 159.0,
+      "was": 189.0,
+      "stock": 40,
+      "description": "A light, affordable phone for calls, messaging and social media.",
+      "specs": {
+        "Colour": "Green",
+        "Screen size": "6.1 in",
+        "Storage": "64 GB",
+        "RAM": "4 GB",
+        "Battery capacity": "4500 mAh",
+        "5G support": "No",
+        "Weight": "172 g",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "laptop-14",
+      "name": "Orvia Book 14 Laptop, 14-inch",
+      "brand": "Orvia",
+      "category": "Laptops",
+      "price": 749.0,
+      "was": 849.0,
+      "stock": 9,
+      "description": "A light aluminium body, a 14-inch display and up to 12 hours on a charge — made for students and daily work.",
+      "specs": {
+        "Colour": "Silver",
+        "Material": "Aluminium",
+        "Screen size": "14 in",
+        "Storage": "512 GB",
+        "RAM": "16 GB",
+        "Battery life": "12 h",
+        "Weight": "1350 g",
+        "Warranty": "24 months"
+      }
+    },
+    {
+      "id": "laptop-16",
+      "name": "Orvia Book 16 Pro Laptop, 16-inch",
+      "brand": "Orvia",
+      "category": "Laptops",
+      "price": 1249.0,
+      "was": null,
+      "stock": 5,
+      "description": "A powerful processor, 32 GB of RAM and a sharp 16-inch display for design, coding and video editing.",
+      "specs": {
+        "Colour": "Grey",
+        "Material": "Aluminium",
+        "Screen size": "16 in",
+        "Storage": "1024 GB",
+        "RAM": "32 GB",
+        "Battery life": "10 h",
+        "Weight": "1890 g",
+        "Warranty": "24 months"
+      }
+    },
+    {
+      "id": "headphones",
+      "name": "Orvia Hush Wireless Noise-Cancelling Headphones",
+      "brand": "Orvia",
+      "category": "Audio",
+      "price": 129.0,
+      "was": 179.0,
+      "stock": 30,
+      "description": "Active noise cancelling for travel and busy places, 30 hours of playback and fast charging.",
+      "specs": {
+        "Colour": "Black",
+        "Battery life": "30 h",
+        "Active noise cancelling": "Yes",
+        "Bluetooth version": "5.3",
+        "Weight": "250 g",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "earbuds",
+      "name": "Orvia Buds Wireless Earbuds",
+      "brand": "Orvia",
+      "category": "Audio",
+      "price": 59.0,
+      "was": 79.0,
+      "stock": 50,
+      "description": "Small, light earbuds with a charging case, sweat resistant for workouts.",
+      "specs": {
+        "Colour": "White",
+        "Battery life": "24 h",
+        "Active noise cancelling": "No",
+        "Water resistant": "Yes",
+        "Bluetooth version": "5.3",
+        "Weight": "48 g",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "speaker",
+      "name": "Orvia Wave Portable Bluetooth Speaker",
+      "brand": "Orvia",
+      "category": "Audio",
+      "price": 69.0,
+      "was": null,
+      "stock": 22,
+      "description": "A 20 W water-resistant Bluetooth speaker, a good companion for trips and picnics.",
+      "specs": {
+        "Colour": "Red",
+        "Power": "20 W",
+        "Battery life": "12 h",
+        "Water resistant": "Yes",
+        "Bluetooth version": "5.1",
+        "Weight": "540 g",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "smartwatch",
+      "name": "Orvia Pulse 3 Smartwatch",
+      "brand": "Orvia",
+      "category": "Wearables",
+      "price": 119.0,
+      "was": 149.0,
+      "stock": 18,
+      "description": "Heart-rate and sleep tracking, built-in GPS for runs and up to a week on a charge.",
+      "specs": {
+        "Colour": "Black",
+        "Screen size": "1.4 in",
+        "Battery life": "168 h",
+        "Built-in GPS": "Yes",
+        "Water resistant": "Yes",
+        "Weight": "38 g",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "kettle",
+      "name": "Casana Stainless-Steel Electric Kettle, 1.7 L",
+      "brand": "Casana",
+      "category": "Kitchen appliances",
+      "price": 39.0,
+      "was": 49.0,
+      "stock": 35,
+      "description": "A 1.7 L stainless-steel kettle with fast boiling, automatic shut-off and a 360° swivel base.",
+      "specs": {
+        "Colour": "Silver",
+        "Material": "Stainless steel",
+        "Power": "2200 W",
+        "Capacity": "1.7 L",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "iron",
+      "name": "Casana Steam Iron, 2400 W",
+      "brand": "Casana",
+      "category": "Kitchen appliances",
+      "price": 45.0,
+      "was": null,
+      "stock": 20,
+      "description": "A 2400 W steam iron with a ceramic soleplate and a strong steam shot for stubborn creases.",
+      "specs": {
+        "Colour": "Blue",
+        "Power": "2400 W",
+        "Capacity": "0.3 L",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "coffee-maker",
+      "name": "Casana Drip Coffee Maker, 1.2 L",
+      "brand": "Casana",
+      "category": "Kitchen appliances",
+      "price": 55.0,
+      "was": 69.0,
+      "stock": 14,
+      "description": "A drip coffee maker for 10 cups with a keep-warm plate and a washable permanent filter.",
+      "specs": {
+        "Colour": "Black",
+        "Power": "900 W",
+        "Capacity": "1.2 L",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "cookware-set",
+      "name": "Casana 8-Piece Stainless-Steel Cookware Set",
+      "brand": "Casana",
+      "category": "Cookware",
+      "price": 129.0,
+      "was": 169.0,
+      "stock": 8,
+      "description": "An 8-piece stainless-steel set with glass lids, suitable for every hob including induction.",
+      "specs": {
+        "Colour": "Silver",
+        "Material": "Stainless steel",
+        "Pieces": "8 pcs",
+        "Induction compatible": "Yes",
+        "Warranty": "24 months"
+      }
+    },
+    {
+      "id": "frying-pan",
+      "name": "Casana Non-Stick Frying Pan, 28 cm",
+      "brand": "Casana",
+      "category": "Cookware",
+      "price": 29.0,
+      "was": null,
+      "stock": 45,
+      "description": "A 28 cm non-stick frying pan with a stay-cool handle — cook with less oil and clean up easily.",
+      "specs": {
+        "Colour": "Grey",
+        "Material": "Aluminium",
+        "Diameter": "28 cm",
+        "Induction compatible": "Yes",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "desk-lamp",
+      "name": "Casana LED Desk Lamp",
+      "brand": "Casana",
+      "category": "Lighting",
+      "price": 34.0,
+      "was": 42.0,
+      "stock": 27,
+      "description": "An LED desk lamp with three light colours and five brightness levels, flicker-free for long reading.",
+      "specs": {
+        "Colour": "White",
+        "Material": "Plastic",
+        "Power": "8 W",
+        "Dimmable": "Yes",
+        "Warranty": "12 months"
+      }
+    },
+    {
+      "id": "walking-shoes",
+      "name": "Ranna Men's Walking Shoes",
+      "brand": "Ranna",
+      "category": "Shoes",
+      "price": 65.0,
+      "was": 89.0,
+      "stock": 33,
+      "description": "A breathable mesh upper and a soft sole for long walks around town.",
+      "specs": {
+        "Colour": "Grey",
+        "Material": "Mesh fabric",
+        "Weight": "280 g"
+      }
+    },
+    {
+      "id": "backpack",
+      "name": "Ranna Laptop Backpack, 25 L",
+      "brand": "Ranna",
+      "category": "Bags",
+      "price": 49.0,
+      "was": null,
+      "stock": 21,
+      "description": "A 25 L water-resistant backpack with a sleeve for laptops up to 15.6 inches and a USB port for charging on the go.",
+      "specs": {
+        "Colour": "Black",
+        "Material": "Polyester",
+        "Capacity": "25 L",
+        "Fits laptops up to": "15.6 in",
+        "Water resistant": "Yes",
+        "Weight": "720 g"
+      }
+    },
+    {
+      "id": "hoodie",
+      "name": "Ranna Unisex Cotton Hoodie",
+      "brand": "Ranna",
+      "category": "Clothing",
+      "price": 39.0,
+      "was": 52.0,
+      "stock": 60,
+      "description": "A soft cotton hoodie with a relaxed fit, for everyone, for cool days.",
+      "specs": {
+        "Material": "Cotton",
+        "Colour": "Beige, Grey",
+        "Size": "S, M, L, XL (Grey XL is sold out)"
+      }
+    },
+    {
+      "id": "book-small-shop",
+      "name": "Small Shop, Big Ideas (book)",
+      "brand": "Papira",
+      "category": "Books",
+      "price": 15.0,
+      "was": null,
+      "stock": 40,
+      "description": "A simple, practical guide to starting and growing a small online business — from the first product to loyal customers.",
+      "specs": {
+        "Pages": "240 pages",
+        "Cover": "Paperback"
+      }
+    },
+    {
+      "id": "cookbook",
+      "name": "Kitchen in 30 Minutes (cookbook)",
+      "brand": "Papira",
+      "category": "Books",
+      "price": 22.0,
+      "was": 26.0,
+      "stock": 25,
+      "description": "80 quick, healthy recipes for busy days, with a colour photo for every dish.",
+      "specs": {
+        "Pages": "184 pages",
+        "Cover": "Hardcover"
+      }
+    },
+    {
+      "id": "notebook",
+      "name": "Papira Spiral Notebook, A5, 100 Sheets",
+      "brand": "Papira",
+      "category": "Stationery",
+      "price": 6.0,
+      "was": null,
+      "stock": 120,
+      "description": "A ruled spiral notebook with a hard cover and 80 gsm paper that ink does not bleed through.",
+      "specs": {
+        "Colour": "Blue",
+        "Sheets": "100 sheets",
+        "Format": "A5"
+      }
+    },
+    {
+      "id": "gel-pens",
+      "name": "Papira Gel Pen Set, 12 Colours",
+      "brand": "Papira",
+      "category": "Stationery",
+      "price": 9.0,
+      "was": 12.0,
+      "stock": 80,
+      "description": "12 gel pens in bright colours with a 0.5 mm tip for notes and drawing.",
+      "specs": {
+        "Colour": "Multicolour",
+        "Pieces": "12 pcs"
+      }
+    }
+  ]
+}

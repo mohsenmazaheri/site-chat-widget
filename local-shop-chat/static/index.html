@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnlineShop Demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --primary: #0f766e; --text: #1c2321; --muted: #5b6461; --border: #e4e7e5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f5f6f4; color: var(--text); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { background: #fff; border-bottom: 1px solid var(--border); }
+  header div, main { max-width: 1160px; margin: auto; padding: 16px 20px; }
+  header div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  header strong { font-size: 20px; color: var(--primary); }
+  header span, .category { color: var(--muted); font-size: 14px; }
+  h1 { font-size: 26px; margin: 8px 0 18px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  li { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; scroll-margin: 20px; }
+  li:target { outline: 3px solid var(--primary); }
+  img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  li div { padding: 12px 14px 14px; }
+  h2 { font-size: 15px; margin: 2px 0 6px; }
+  s { color: var(--muted); font-size: 14px; margin-inline-start: 6px; }
+</style>
+</head>
+<body>
+<header><div><strong>OnlineShop Demo</strong><span>Invented products and brands</span></div></header>
+<main><h1>All products</h1><ul id="products"></ul></main>
+<script>
+  const euro = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+  const el = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  fetch("catalog.json").then((r) => r.json()).then(({ products }) => {
+    document.getElementById("products").append(...products.map((p) => el("li", { id: p.id },
+      el("img", { src: `static/products/${p.id}.svg`, alt: "", loading: "lazy" }),
+      el("div", {},
+        el("span", { className: "category", textContent: p.category }),
+        el("h2", { textContent: p.name }),
+        el("strong", { textContent: p.stock ? euro.format(p.price) : "Out of stock" }),
+        ...(p.was && p.stock ? [el("s", { textContent: euro.format(p.was) })] : [])))));
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  });
+</script>
+<script src="chat.js" data-title="Shop assistant" data-contact="mailto:support@example.com"
+  data-starters="Which phones do you have?|How long does delivery take?|Can I return something?" defer></script>
+</body>
+</html>

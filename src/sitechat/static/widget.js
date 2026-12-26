@@ -93,6 +93,10 @@
   const formatPrice = (p) => {
     const value = Number(p.price);
     if (!p.price || Number.isNaN(value)) return "";
+    if (lang === "en" && /^[A-Z]{3}$/.test(p.currency || "")) {
+      const digits = Number.isInteger(value) ? 0 : 2;
+      return value.toLocaleString("en-US", { style: "currency", currency: p.currency, minimumFractionDigits: digits, maximumFractionDigits: digits });
+    }
     const amount = value.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
     const unit = lang === "fa" ? ({ IRR: "ریال", IRT: "تومان" }[p.currency] || p.currency) : p.currency;
     return `${amount} ${unit}`;
