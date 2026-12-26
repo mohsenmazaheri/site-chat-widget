@@ -18,6 +18,7 @@ class Page:
     text: str
     product: dict | None = None
     links: list[str] = field(default_factory=list)
+    canonical: str = ""
 
 
 def _json_ld_nodes(soup: BeautifulSoup):
@@ -52,6 +53,10 @@ def _extract_product(soup: BeautifulSoup, url: str) -> dict | None:
         image = _first(node.get("image"))
         if isinstance(image, dict):
             image = image.get("url")
+        # WooCommerce puts price and currency one level deeper, in priceSpecification.
+        spec = _first(offer.get("priceSpecification"))
+        if isinstance(spec, dict):
+            offer = {**spec, **offer}
         price = offer.get("price", offer.get("lowPrice"))
         return {
             "name": str(node.get("name") or ""),
@@ -70,6 +75,7 @@ def extract_page(html: str, url: str) -> Page:
     soup = BeautifulSoup(html, "html.parser")
     product = _extract_product(soup, url)
     links = [urljoin(url, a["href"]) for a in soup.find_all("a", href=True)]
+    canonical = soup.find("link", rel="canonical", href=True)
     title = soup.title.get_text(" ", strip=True) if soup.title else ""
 
     for tag in soup(NOISE_TAGS):
@@ -83,7 +89,10 @@ def extract_page(html: str, url: str) -> Page:
         if line and (not lines or lines[-1] != line):
             lines.append(line)
     text = "\n".join(lines) or re.sub(r"\s+", " ", root.get_text(" ", strip=True))
-    return Page(url=url, title=title or url, text=text, product=product, links=links)
+    return Page(
+        url=url, title=title or url, text=text, product=product, links=links,
+        canonical=urljoin(url, canonical["href"]) if canonical else "",
+    )
 
 
 def chunk_text(text: str, max_chars: int = 900) -> list[str]:

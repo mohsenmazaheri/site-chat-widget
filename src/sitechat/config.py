@@ -10,6 +10,7 @@ class Settings:
     mode: str = "auto"  # auto | llm | demo
     allowed_origins: tuple[str, ...] = ()
     rate_limit_per_minute: int = 15
+    daily_limit: int = 2000  # all visitors together; caps what a public endpoint can cost
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -25,6 +26,7 @@ class Settings:
             mode=mode,
             allowed_origins=tuple(o.strip().rstrip("/") for o in origins.split(",") if o.strip()),
             rate_limit_per_minute=int(env.get("SITECHAT_RATE_LIMIT", cls.rate_limit_per_minute)),
+            daily_limit=int(env.get("SITECHAT_DAILY_LIMIT", cls.daily_limit)),
         )
 
     @property

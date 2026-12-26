@@ -22,6 +22,12 @@ SKIP_PATH = re.compile(
     r"|/(cart|checkout|my-account|wp-admin|wp-login)",
     re.IGNORECASE,
 )
+# Shop links that change the cart when opened, or show the same products in another order.
+SKIP_QUERY = re.compile(
+    r"(^|&)(add-to-cart|remove_item|add_to_wishlist|orderby|filter_\w+|min_price|max_price"
+    r"|replytocom|_wpnonce)=",
+    re.IGNORECASE,
+)
 
 
 def _origin(url: str) -> tuple[str, str]:
@@ -47,8 +53,11 @@ def _get(client: httpx.Client, url: str) -> tuple[str, httpx.Headers, bytes] | N
         return None
 
 
-def _sitemap_urls(client: httpx.Client, start_url: str, limit: int) -> list[str]:
-    pending, seen, found = deque([urljoin(start_url, "/sitemap.xml")]), set(), []
+def _sitemap_urls(
+    client: httpx.Client, start_url: str, limit: int, declared: list[str]
+) -> list[str]:
+    # robots.txt names the real one; WordPress, for example, uses /wp-sitemap.xml.
+    pending, seen, found = deque(declared or [urljoin(start_url, "/sitemap.xml")]), set(), []
     while pending and len(found) < limit and len(seen) < 20:
         sitemap = pending.popleft()
         if sitemap in seen or _origin(sitemap) != _origin(start_url):
@@ -78,15 +87,19 @@ def crawl(
         robots_file = _get(client, urljoin(start_url, "/robots.txt"))
         robots.parse(robots_file[2].decode("utf-8", "replace").splitlines() if robots_file else [])
 
-        queue = deque([start_url, *_sitemap_urls(client, start_url, max_pages)])
+        queue = deque([start_url, *_sitemap_urls(client, start_url, max_pages, robots.site_maps() or [])])
         seen: set[str] = set()
-        yielded = 0
-        while queue and yielded < max_pages:
+        indexed: set[str] = set()
+        duplicates: dict[str, Page] = {}  # canonical address -> a page that names it
+        while queue and len(indexed) < max_pages:
             url = urldefrag(queue.popleft()).url
             if url in seen or _origin(url) != _origin(start_url):
                 continue
             seen.add(url)
-            if SKIP_PATH.search(urlsplit(url).path) or not robots.can_fetch(USER_AGENT, url):
+            parts = urlsplit(url)
+            if SKIP_PATH.search(parts.path) or SKIP_QUERY.search(parts.query):
+                continue
+            if not robots.can_fetch(USER_AGENT, url):
                 continue
             result = _get(client, url)
             time.sleep(delay)
@@ -106,8 +119,19 @@ def crawl(
                 html = body.decode("utf-8", "replace")
             page = extract_page(html, final_url)
             queue.extend(page.links)
+            original = page.canonical
+            if original and original != final_url and _origin(original) == _origin(start_url):
+                queue.append(original)
+                duplicates.setdefault(urldefrag(original).url, page)
+                continue
             if page.text or page.product:
-                yielded += 1
+                indexed.add(final_url)
+                yield page
+        # A canonical address can be wrong. Content is worth more than a tidy URL, so keep the copy.
+        for original, page in duplicates.items():
+            if original not in indexed and page.text and len(indexed) < max_pages:
+                log.warning("canonical %s was not found, keeping %s", original, page.url)
+                indexed.add(page.url)
                 yield page
     finally:
         if own_client:

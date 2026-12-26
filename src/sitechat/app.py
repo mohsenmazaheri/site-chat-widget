@@ -67,6 +67,22 @@ class RateLimiter:
         return True
 
 
+class DailyBudget:
+    """Counts answers per UTC day over all visitors, so many addresses cannot run up a bill."""
+
+    def __init__(self, limit: int):
+        self.limit, self.day, self.used = limit, "", 0
+
+    def take(self) -> bool:
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        if today != self.day:
+            self.day, self.used = today, 0
+        if self.used >= self.limit:
+            return False
+        self.used += 1
+        return True
+
+
 def _retrieval_query(message: str, history: list[dict]) -> str:
     """Short follow-ups ("and its price?") borrow the words of the previous question."""
     previous = next((m["content"] for m in reversed(history) if m["role"] == "user"), "")
@@ -78,6 +94,7 @@ def create_app(settings: Settings, answerer=None, demo_dir: Path | None = None) 
     index = Index(settings.db_path)
     sessions = Sessions()
     limiter = RateLimiter(settings.rate_limit_per_minute)
+    budget = DailyBudget(settings.daily_limit)
     if answerer is None:
         answerer = (
             ClaudeAnswerer(settings.shop_name, settings.model)
@@ -94,7 +111,8 @@ def create_app(settings: Settings, answerer=None, demo_dir: Path | None = None) 
     @app.get("/health")
     def health() -> dict:
         mode = "demo" if isinstance(answerer, DemoAnswerer) else "llm"
-        return {"status": "ok", "chunks": index.count(), "mode": mode}
+        indexed = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(Path(index.path).stat().st_mtime))
+        return {"status": "ok", "chunks": index.count(), "indexed_at": indexed, "mode": mode}
 
     @app.get("/widget.js")
     def widget() -> FileResponse:
@@ -111,8 +129,12 @@ def create_app(settings: Settings, answerer=None, demo_dir: Path | None = None) 
         question = body.message.strip()
         if not question:
             raise HTTPException(422, "Message is empty.")
+        if not budget.take():
+            log.error("daily limit of %d answers reached", budget.limit)
+            raise HTTPException(503, "The assistant is not available right now.")
         session_id, history = sessions.get(body.session_id)
         hits = index.search(_retrieval_query(question, history))
+        started = time.perf_counter()
 
         async def events():
             def sse(event: dict) -> str:
@@ -140,6 +162,9 @@ def create_app(settings: Settings, answerer=None, demo_dir: Path | None = None) 
                         {"role": "assistant", "content": answer.strip()},
                     ],
                 )
+            # No question text here: it can contain personal data.
+            log.info("chat hits=%d top=%s failed=%s seconds=%.1f", len(hits),
+                     hits[0].url if hits else "-", failed, time.perf_counter() - started)
             yield sse({"type": "done"})
 
         return StreamingResponse(

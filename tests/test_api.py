@@ -1,5 +1,6 @@
 import asyncio
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import anthropic
@@ -162,3 +163,10 @@ def test_english_demo_shop_finds_the_right_page(tmp_path, question, page):
     index = Index(tmp_path / "en.db")
     index.replace_all(load_directory(DEMO.parent / "demo_site_en", "http://testserver/demo"))
     assert index.search(question)[0].url.endswith(f"/{page}.html")
+
+
+def test_daily_limit_covers_all_visitors(settings):
+    client = TestClient(create_app(replace(settings, daily_limit=2)))
+    ask(client, "ارسال")
+    ask(client, "ارسال")
+    assert client.post("/api/chat", json={"message": "ارسال"}).status_code == 503

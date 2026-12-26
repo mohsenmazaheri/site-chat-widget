@@ -104,6 +104,9 @@ class ClaudeAnswerer:
             yield {"type": "error", "message": "unavailable"}
             return
 
+        usage = final.usage
+        log.info("model=%s input_tokens=%d output_tokens=%d stop=%s", final.model,
+                 usage.input_tokens, usage.output_tokens, final.stop_reason)
         if final.stop_reason != "end_turn":
             log.warning("answer stopped early: %s", final.stop_reason)
             yield {"type": "error", "message": "incomplete"}

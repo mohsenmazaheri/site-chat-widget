@@ -114,6 +114,13 @@
     scroll();
   };
 
+  // The conversation follows the visitor from page to page and ends with the browser tab.
+  const storeKey = "site-chat";
+  let saved = { id: null, items: [] };
+  const remember = (item) => {
+    saved.items = [...saved.items, item].slice(-30);
+    try { sessionStorage.setItem(storeKey, JSON.stringify(saved)); } catch { /* storage is blocked */ }
+  };
   let sessionId = null;
   let busy = false;
 
@@ -122,20 +129,24 @@
     busy = send.disabled = true;
     log.querySelector(".chips")?.remove();
     bubble(question, "user");
+    remember({ user: question });
     const reply = bubble(t.typing, "pending");
     let text = "";
+    let sources = [];
+    let failed = false;
     const fail = (message) => {
+      failed = true;
       reply.classList.remove("pending");
       reply.textContent = text ? `${text}\n${message}` : message;
     };
     const handle = (event) => {
-      if (event.type === "session") sessionId = event.session_id;
+      if (event.type === "session") saved.id = sessionId = event.session_id;
       else if (event.type === "text") {
         text += event.text;
         reply.classList.remove("pending");
         reply.textContent = text;
         scroll();
-      } else if (event.type === "sources") showSources(event.items);
+      } else if (event.type === "sources") showSources(sources = event.items);
       else if (event.type === "error") fail(event.message === "busy" ? t.busy : t.error);
     };
     try {
@@ -162,6 +173,7 @@
     } catch {
       fail(t.error);
     } finally {
+      if (text && !failed) remember({ bot: text, sources });
       busy = send.disabled = false;
       scroll();
     }
@@ -169,6 +181,7 @@
 
   const setOpen = (open) => {
     panel.hidden = !open;
+    scroll();
     toggle.ariaExpanded = String(open);
     toggle.ariaLabel = open ? t.close : t.open;
     (open ? input : toggle).focus();
@@ -185,7 +198,14 @@
 
   bubble(script.dataset.greeting || t.hello);
   const suggestions = (script.dataset.suggestions || "").split("|").map((s) => s.trim()).filter(Boolean);
-  if (suggestions.length) {
+  try { saved = JSON.parse(sessionStorage.getItem(storeKey)) || saved; } catch { /* start fresh */ }
+  if (saved.items.length) {
+    sessionId = saved.id;
+    for (const item of saved.items) {
+      bubble(item.user || item.bot, item.user ? "user" : "");
+      if (item.sources) showSources(item.sources);
+    }
+  } else if (suggestions.length) {
     log.append(el("div", { className: "chips" }, ...suggestions.map((s) => {
       const chip = el("button", { className: "chip", type: "button", textContent: s });
       chip.addEventListener("click", () => ask(s));

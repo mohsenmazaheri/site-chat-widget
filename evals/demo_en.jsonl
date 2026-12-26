@@ -1,0 +1,27 @@
+{"question": "How much is shipping?", "pages": ["shipping"]}
+{"question": "delivery cost for a small order", "pages": ["shipping"]}
+{"question": "When will my parcel arrive?", "pages": ["shipping"]}
+{"question": "Is shipping free over 200 euros?", "pages": ["shipping"]}
+{"question": "Can I track my order?", "pages": ["shipping"]}
+{"question": "What is your return policy?", "pages": ["returns"]}
+{"question": "Can I send unused goods back?", "pages": ["returns"]}
+{"question": "How long do refunds take?", "pages": ["returns"]}
+{"question": "Can I exchange shoes for another size?", "pages": ["returns"]}
+{"question": "Can I return an opened sleeping bag?", "pages": ["returns"]}
+{"question": "Is there a warranty on zips?", "pages": ["warranty"]}
+{"question": "How long is the warranty on tents?", "pages": ["warranty"]}
+{"question": "Do you have waterproof boots?", "pages": ["alborz-boot"]}
+{"question": "winter hiking boot", "pages": ["alborz-boot"]}
+{"question": "light shoe for the city", "pages": ["dasht-shoe"]}
+{"question": "Show me tents for two people", "pages": ["sabalan-tent"]}
+{"question": "Which tents do you sell?", "pages": ["sabalan-tent", "dena-tent"]}
+{"question": "tent for a family of four", "pages": ["dena-tent"]}
+{"question": "backpacks", "pages": ["zagros-pack"]}
+{"question": "rucksack for a three day trip", "pages": ["zagros-pack"]}
+{"question": "Does the backpack have a rain cover?", "pages": ["zagros-pack"]}
+{"question": "sleeping bags for cold nights", "pages": ["kavir-bag"]}
+{"question": "comfort temperature of the sleeping bag", "pages": ["kavir-bag"]}
+{"question": "Something to keep me warm while I sleep outside", "pages": ["kavir-bag"]}
+{"question": "Do you sell bicycles?", "pages": []}
+{"question": "What is the capital of France?", "pages": []}
+{"question": "Do you offer yoga classes?", "pages": []}

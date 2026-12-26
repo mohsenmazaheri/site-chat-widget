@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .extract import Page, chunk_text
-from .text import normalize, query_terms
+from .text import index_text, query_terms
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS chunks (
@@ -43,11 +43,14 @@ class Index:
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path)
 
-    def replace_all(self, pages: Iterable[Page]) -> int:
+    def replace_all(self, pages: Iterable[Page], allow_shrink: bool = True) -> int:
         """Rebuild in one transaction, so readers never see a half-built index."""
         pages = list(pages)
         if not pages:
             raise ValueError("refusing to replace the index with zero pages")
+        new, old = len({p.url for p in pages}), self.page_count()
+        if not allow_shrink and new < old / 2:
+            raise ValueError(f"found only {new} pages, the current index has {old}")
         count = 0
         with closing(self._connect()) as db, db:
             db.execute("DELETE FROM chunks")
@@ -66,7 +69,7 @@ class Index:
                     )
                     db.execute(
                         "INSERT INTO chunks_fts(rowid, title, body) VALUES (?, ?, ?)",
-                        (row.lastrowid, normalize(page.title), normalize(body)),
+                        (row.lastrowid, index_text(page.title), index_text(body)),
                     )
                     count += 1
         return count
@@ -94,6 +97,10 @@ class Index:
             if len(hits) == limit:
                 break
         return hits
+
+    def page_count(self) -> int:
+        with closing(self._connect()) as db:
+            return db.execute("SELECT count(DISTINCT url) FROM chunks").fetchone()[0]
 
     def count(self) -> int:
         with closing(self._connect()) as db:
